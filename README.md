@@ -35,10 +35,12 @@ Không đổi tên các file icon hoặc đường dẫn trong `manifest.json` v
 
 ## Cập nhật phiên bản
 
-Service worker cache đã được tăng lên `tam-boardgames-v3` để trình duyệt tải bản mới thay vì giữ cache cũ.
+Service worker cache đã được tăng lên `tam-boardgames-v4` để trình duyệt tải bản mới thay vì giữ cache cũ.
 
 ## Ghi chú kiểm thử
 
 - Đã kiểm tra cú pháp JavaScript, JSON manifest và các nước đi mục tiêu của 7 bài học bằng kiểm thử luật độc lập.
+- Bàn cờ tướng được vẽ theo đúng quy cách 9 đường dọc × 10 đường ngang; quân đặt trên giao điểm, có khoảng trống sông và hai cung Tướng. Tỷ lệ bàn được khóa 9:10 và tính cả viền để không tràn khung trên điện thoại.
+- Lỗi đứng khi di chuyển đã được sửa: bổ sung hàm tọa độ A10–I1 được dùng trong lịch sử và gợi ý nước đi.
 - Đây là ứng dụng client-side; AI chạy trên thiết bị nên thời gian phản hồi tùy hiệu năng điện thoại/máy tính.
 - Các quy tắc tranh chấp lặp chiếu/lặp đuổi theo luật giải đấu chuyên sâu chưa được triển khai.

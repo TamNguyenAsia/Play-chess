@@ -79,12 +79,16 @@ label{display:flex;align-items:center;gap:5px}
 <style>
 #xiangqiWrap{display:none;width:min(98vw,620px);padding-bottom:18px}
 #xiangqiWrap .bar{margin:7px 0;gap:6px}
-#xBoard{width:100%;aspect-ratio:9/10;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(10,1fr);position:relative;border:8px solid var(--xbc,#75451f);border-radius:8px;overflow:hidden;background:var(--xb,#e9bd78);box-shadow:0 8px 24px #0005;touch-action:manipulation}
-#xBoard:before{content:"";position:absolute;inset:5%;pointer-events:none;background:linear-gradient(var(--xline,#59371c),var(--xline,#59371c)) 0 0/100% 1.2px no-repeat,linear-gradient(var(--xline,#59371c),var(--xline,#59371c)) 0 100%/100% 1.2px no-repeat}
+#xBoard{box-sizing:border-box;width:100%;aspect-ratio:9/10;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(10,1fr);position:relative;border:8px solid var(--xbc,#75451f);border-radius:8px;overflow:hidden;background:var(--xb,#e9bd78);box-shadow:0 8px 24px #0005;touch-action:manipulation}
+#xBoard:before{content:"";position:absolute;inset:5%;pointer-events:none;background:linear-gradient(var(--xline,#59371c),var(--xline,#59371c)) 0 0/100% 1.4px no-repeat,linear-gradient(var(--xline,#59371c),var(--xline,#59371c)) 0 100%/100% 1.4px no-repeat}
+#xBoard:after{content:"";position:absolute;inset:5%;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1000'%3E%3Cg fill='none' stroke='%2365401f' stroke-width='3'%3E%3Cpath d='M375 50L625 250M625 50L375 250M375 750L625 950M625 750L375 950'/%3E%3C/g%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat;opacity:.9}
 .xcell{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;z-index:1}
-.xcell:before{content:"";position:absolute;width:100%;height:1px;background:var(--xline,#59371c);top:50%;left:0;z-index:-1}
-.xcell:after{content:"";position:absolute;height:100%;width:1px;background:var(--xline,#59371c);left:50%;top:0;z-index:-1}
-.xcell:nth-child(9n+1):after,.xcell:nth-child(9n):after{height:100%}
+.xcell{cursor:pointer;touch-action:manipulation}
+.xcell:before{content:"";position:absolute;width:100%;height:1.4px;background:var(--xline,#59371c);top:50%;left:0;z-index:0;pointer-events:none}
+/* Xiangqi uses intersections: vertical files stop at the river and resume on the other bank. */
+.xcell:after{content:"";position:absolute;height:50%;width:1.4px;background:var(--xline,#59371c);left:50%;top:0;z-index:0;pointer-events:none}
+.xcell:nth-child(n+46):nth-child(-n+90):after{top:50%}
+.xpiece{position:relative;z-index:2}
 .xpiece{width:82%;height:82%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:serif;font-size:clamp(15px,5.4vw,30px);line-height:1;background:radial-gradient(circle at 35% 28%,#fff4d8,#d9a65c 72%);border:2px solid #6d3f19;color:#b3261e;box-shadow:0 2px 3px #0006;cursor:pointer;z-index:2}
 .xpiece.black{color:#252525;border-color:#35302a;background:radial-gradient(circle at 35% 28%,#fff9e8,#d6c49d 72%)}
 .xpiece.modern{font-family:system-ui,sans-serif;border-radius:12px;background:#f8f0df}
@@ -314,7 +318,7 @@ function xmake(b,f,t){const n=b.slice();n[t]=n[f];n[f]='';return n}
 function kingAt(b,t){return b.findIndex(p=>own(p,t)&&p.toLowerCase()==='k')}
 function attacked(b,s,by){for(let i=0;i<90;i++)if(own(b[i],by)&&pseudo(b,i).includes(s))return true;return false}
 function xcheck(b,t){const k=kingAt(b,t);if(k<0)return true;return attacked(b,k,t==='r'?'b':'r')}
-function xgen(b,t){const out=[];for(let f=0;f<90;f++)if(own(b[f],t))for(const to of pseudo(b,f)){const n=xmake(b,f,to);if(!xcheck(n,t))out.push({f,t:to})}return out}
+function xgen(b,t){const out=[];for(let f=0;f<90;f++)if(own(b[f],t))for(const to of pseudo(b,f)){if(b[to]&&b[to].toLowerCase()==='k')continue;const n=xmake(b,f,to);if(!xcheck(n,t))out.push({f,t:to})}return out}
 function xeval(b,t){let v=0;for(let i=0;i<90;i++){const p=b[i];if(!p)continue;const u=p.toLowerCase(),s=side(p),r=Math.floor(i/9),c=i%9;let z=vals[u];if(u==='p')z+=((s==='r'?9-r:r))*7+((s==='r'?r<=4:r>=5)?25:0);if(u==='n'||u==='c')z+=(4-Math.abs(4-c))*3;v+=s===t?z:-z}return v}
 const XTT=new Map();
 function xkey(b,t){return b.join('')+'|'+t}
@@ -343,6 +347,8 @@ function xsearch(b,t,maxDepth,deadline){
  return bestMove||root[0];
 }
 function xmsg(s){$x('xStatus').textContent=s}
+// Algebraic-style board coordinates used by move history and hints (A10..I1).
+function xcoord(i){return String.fromCharCode(65+(i%9))+(10-Math.floor(i/9))}
 const xMoveNames={k:'Tướng',a:'Sĩ',b:'Tượng',n:'Mã',r:'Xe',c:'Pháo',p:'Tốt'};
 let xMoveList=[],xLessonActive=null,xStatsData={w:0,l:0,d:0};
 try{xStatsData=JSON.parse(localStorage.getItem('tamXiangqiStats')||'{"w":0,"l":0,"d":0}')}catch(e){}
