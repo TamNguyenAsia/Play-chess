@@ -11,6 +11,8 @@
 - 7 bài học thực hành: Xe, Mã, Tượng, Sĩ, Tướng, Pháo và Tốt qua sông.
 - 4 phong cách quân cờ tướng dạng SVG nội tuyến; 5 giao diện bàn cờ.
 - Gợi ý nước đi, đi lại, lịch sử nước đi, hiệu ứng, âm thanh, nhạc nền WebAudio và thống kê kết quả.
+- Tốc độ máy: Bình thường / Chậm / Slow motion (mặc định Slow motion) — làm chậm cả thời gian máy suy nghĩ lẫn animation quân trượt, lưu lại giữa các lần mở.
+- Lịch sử nước đi dạng bảng đánh số (có dấu … khi chưa có nước đáp), tự cuộn và đánh dấu nước mới nhất, cho cả Cờ vua và Cờ tướng.
 - PWA có thể cài đặt và hỗ trợ cache offline sau lần tải đầu tiên.
 
 ## Chạy local
@@ -35,7 +37,7 @@ Không đổi tên các file icon hoặc đường dẫn trong `manifest.json` v
 
 ## Cập nhật phiên bản
 
-Service worker cache đã được tăng lên `tam-boardgames-v7` để trình duyệt tải bản mới thay vì giữ cache cũ.
+Service worker cache đã được tăng lên `tam-boardgames-v8` để trình duyệt tải bản mới thay vì giữ cache cũ.
 
 ## Ghi chú kiểm thử
 

@@ -67,11 +67,13 @@ label{display:flex;align-items:center;gap:5px}
 <label><input type="checkbox" id="sn" checked> Âm thanh</label>
 <label><input type="checkbox" id="mu" checked> Nhạc nền</label>
 <label><input type="checkbox" id="fl" checked disabled> Xoay bàn</label>
+<select id="spd" aria-label="Tốc độ máy"><option value="1">⏱ Tốc độ: Bình thường</option><option value="2">⏱ Tốc độ: Chậm</option><option value="3">⏱ Tốc độ: Slow motion</option></select>
 </div>
 <div id="cap"><span id="c1"></span><span id="c2"></span></div>
 <div id="bdw"><div id="bd"></div><div id="pm" hidden></div>
 <div id="go" hidden><div class="card"><div class="ic" id="goi"></div><h2 id="got"></h2><p id="gos"></p><div class="row"><button class="p" id="gn">Ván mới</button><button id="gv">Xem bàn cờ</button></div></div></div></div>
 <div id="st">Chọn quân của bạn để bắt đầu.</div>
+<div id="mh" class="mhist"></div>
 <div class="bar"><button class="p" id="nw">Ván mới</button><button id="un">↩ Đi lại</button><button id="ht">💡 Gợi ý</button></div>
 <div class="ft">Tốt đi tới cuối bàn: chọn Hậu, Xe, Tượng hoặc Mã.<br>Âm thanh tạo bằng WebAudio.<br>Quân cờ: bộ Cburnett, Merida, California, Fantasy từ lichess.org (mã nguồn mở).</div>
 </div>
@@ -94,18 +96,18 @@ label{display:flex;align-items:center;gap:5px}
 .xcell.incheck .xpiece{filter:drop-shadow(0 0 7px #f22) drop-shadow(0 0 3px #f22)}
 #xBoard.skin-jade{--xb:#c6d7a0;--xline:#455b37;--xbc:#34472d}.skin-paper{--xb:#f1dfb8;--xline:#80552d;--xbc:#58391d}.skin-night{--xb:#5c6673;--xline:#202b3b;--xbc:#171e2a}.skin-rose{--xb:#f0cbd0;--xline:#8b4656;--xbc:#572c3a}.skin-wood{--xb:#dca96e;--xline:#65401f;--xbc:#3d2818}
 #xStatus{min-height:52px;padding:10px 12px;background:var(--card);border:1px solid var(--ln);border-radius:12px;margin:9px 0;line-height:1.4}
-#xHistory{font-size:12px;opacity:.78;max-height:84px;overflow:auto;padding:5px 2px;line-height:1.5}
+.mhist{max-height:150px;overflow:auto;font-size:13px;line-height:1.5;margin:8px 0;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:6px 10px}.mhist table{width:100%;border-collapse:collapse}.mhist th{font-size:11px;opacity:.6;text-align:left;font-weight:600;position:sticky;top:0;background:var(--card)}.mhist td{padding:2px 6px;border-radius:5px}.mhist td:first-child{opacity:.55;width:30px}.mhist td.cur{background:#f6d34c55;font-weight:700}.mhist .hz{opacity:.55}#xHistory{min-height:40px}
 .xpanel{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px;margin:8px 0}.xpanel-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.xmuted{font-size:11px;opacity:.65}.xpanel select{min-width:0;flex:1}.xpanel #xLessonText{font-size:13px;line-height:1.5;margin-top:6px}.xstats{font-size:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:7px 2px;opacity:.85}.xstats button{padding:4px 7px;font-size:11px;margin-left:auto}.xpiece svg{width:100%;height:100%;display:block;overflow:visible}.xcell.capture-flash .xpiece{animation:xCapture .35s ease-out}.xcell.move-flash .xpiece{animation:xMove .28s ease-out}@keyframes xCapture{50%{transform:scale(1.3);filter:drop-shadow(0 0 7px #e33)}}@keyframes xMove{50%{transform:scale(1.18);filter:drop-shadow(0 0 6px #f4c542)}}
 @media(min-width:500px){#xBoard{max-width:560px;margin:auto}}
 </style>
 <div id="xiangqiWrap">
  <div class="bar"><select id="xMode"><option value="1">1 người (vs máy)</option><option value="2">2 người</option></select><select id="xLevel"><option value="1">Cấp 1 · Làm quen</option><option value="2">Cấp 2 · Dễ</option><option value="3" selected>Cấp 3 · Trung bình</option><option value="4">Cấp 4 · Khó</option><option value="5">Cấp 5 · Cao thủ</option></select><select id="xSide"><option value="r">Chơi Đỏ</option><option value="b">Chơi Đen</option></select></div>
- <div class="bar"><select id="xPieces"><option value="classic">Quân: Truyền thống</option><option value="modern">Quân: Hiện đại</option><option value="ink">Quân: Mực tàu</option><option value="fantasy">Quân: Fantasy</option></select><select id="xSkin"><option value="wood">Bàn: Gỗ cổ điển</option><option value="paper">Bàn: Giấy dó</option><option value="jade">Bàn: Ngọc bích</option><option value="night">Bàn: Đêm</option><option value="rose">Bàn: Hồng</option></select><label><input type="checkbox" id="xGuide" checked> Chỉ dẫn</label><label><input type="checkbox" id="xSound" checked> Âm thanh</label><label><input type="checkbox" id="xMusic" checked> Nhạc nền</label></div>
+ <div class="bar"><select id="xPieces"><option value="classic">Quân: Truyền thống</option><option value="modern">Quân: Hiện đại</option><option value="ink">Quân: Mực tàu</option><option value="fantasy">Quân: Fantasy</option></select><select id="xSkin"><option value="wood">Bàn: Gỗ cổ điển</option><option value="paper">Bàn: Giấy dó</option><option value="jade">Bàn: Ngọc bích</option><option value="night">Bàn: Đêm</option><option value="rose">Bàn: Hồng</option></select><label><input type="checkbox" id="xGuide" checked> Chỉ dẫn</label><label><input type="checkbox" id="xSound" checked> Âm thanh</label><label><input type="checkbox" id="xMusic" checked> Nhạc nền</label><select id="xSpd" aria-label="Tốc độ máy"><option value="1">⏱ Tốc độ: Bình thường</option><option value="2">⏱ Tốc độ: Chậm</option><option value="3">⏱ Tốc độ: Slow motion</option></select></div>
  <section id="xAcademy" class="xpanel"><div class="xpanel-head"><strong>🎓 Học cờ tướng</strong><span class="xmuted">Bài tập thực hành luật đi quân</span></div><div class="bar"><select id="xLesson"><option value="rook">Bài 1 · Xe đi thẳng và ngang</option><option value="horse">Bài 2 · Mã đi chữ L, cản chân</option><option value="elephant">Bài 3 · Tượng đi chéo, không qua sông</option><option value="advisor">Bài 4 · Sĩ đi chéo trong cung</option><option value="king">Bài 5 · Tướng đi trong cung</option><option value="cannon">Bài 6 · Pháo ăn qua một ngòi</option><option value="pawn">Bài 7 · Tốt qua sông</option></select><button id="xStartLesson" class="p">Bắt đầu bài học</button></div><div id="xLessonText">Chọn bài học để xem hướng dẫn và luyện một nước đi.</div></section>
  <div class="xstats" id="xStats">Thành tích vs máy: <b id="xWins">0</b> thắng · <b id="xLosses">0</b> thua · <b id="xDraws">0</b> hòa <button id="xResetStats">Đặt lại</button></div>
  <div id="xCap" style="display:flex;justify-content:space-between;height:28px;font-size:18px"><span id="xTurn">🔴 Đỏ đi trước</span><span id="xCaptured"></span></div>
  <div id="xBoard" class="skin-wood" aria-label="Bàn cờ tướng"></div>
- <div id="xStatus">Chọn một quân Đỏ để bắt đầu. Quân đi theo giao điểm trên bàn cờ.</div><div id="xHistory"></div>
+ <div id="xStatus">Chọn một quân Đỏ để bắt đầu. Quân đi theo giao điểm trên bàn cờ.</div><div id="xHistory" class="mhist"></div>
  <div class="bar"><button class="p" id="xNew">Ván mới</button><button id="xUndo">↩ Đi lại</button><button id="xHint">💡 Gợi ý</button></div>
  <div class="ft">Cờ tướng chuẩn 9×10 · Tướng, Sĩ, Tượng, Mã, Xe, Pháo, Tốt · Có luật cung, sông, cản Mã, ngòi Pháo, chiếu bí và hòa do lặp thế.</div>
 </div>
@@ -241,16 +243,23 @@ mt+=E;mstep++}}
 function startMusic(){const xi=document.getElementById('gameMode')?.value==='xiangqi';const enabled=xi?document.getElementById('xMusic')?.checked:$('mu').checked;if(!enabled)return;const c=ctx();if(!c)return;if(!MG){MG=c.createGain();MG.gain.value=0;MG.connect(c.destination)}
 MG.gain.setTargetAtTime(.55,c.currentTime,.4);if(!mi){mt=c.currentTime+.15;mstep=0;mi=setInterval(msched,250);msched()}}
 function stopMusic(){if(mi){clearInterval(mi);mi=null}if(MG&&AC)MG.gain.setTargetAtTime(0,AC.currentTime,.08)}
-const DUR=520;
+let SPV=2;try{SPV=+localStorage.getItem('tamSpd')||3}catch(e){}if(![1,2,3].includes(SPV))SPV=3;
+let DUR=520*SPV;const XD=()=>520*SPV;
+function setSpd(v){SPV=+v;DUR=520*SPV;try{localStorage.setItem('tamSpd',SPV)}catch(e){}$('spd').value=SPV;$('xSpd').value=SPV}
+$('spd').value=SPV;$('xSpd').value=SPV;$('spd').onchange=e=>setSpd(e.target.value);$('xSpd').onchange=e=>setSpd(e.target.value);
+let ML=[];
+function histHtml(a,n1,n2){if(!a.length)return '<span class="hz">Chưa có nước đi.</span>';const last=a.length-1;let h='<table><tr><th>#</th><th>'+n1+'</th><th>'+n2+'</th></tr>';for(let i=0;i<a.length;i+=2)h+='<tr><td>'+(i/2+1)+'.</td><td'+(i===last?' class="cur"':'')+'>'+a[i]+'</td><td'+(i+1===last?' class="cur"':'')+'>'+(i+1<a.length?a[i+1]:'<span class="hz">…</span>')+'</td></tr>';return h+'</table>'}
+function mhRender(){const e=$('mh');e.innerHTML=histHtml(ML,'⚪ Trắng','⚫ Đen');e.scrollTop=e.scrollHeight}
 function slide(fs,ts){const el=sqs[act(ts)].querySelector('.pc');if(!el)return;const sq=sqs[act(ts)],a=sqs[act(fs)].getBoundingClientRect(),b=sq.getBoundingClientRect();
 sq.style.zIndex=9;
 el.animate([{transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale(1.14)'},{transform:'translate(0,0) scale(1)'}],{duration:DUR,easing:'cubic-bezier(.45,0,.25,1)'}).onfinish=()=>{sq.style.zIndex=''}}
 function ghost(cap,s){const sq=sqs[act(s)],g=document.createElement('img');g.src=IM[SETS[pt]][(isW(cap)?'w':'b')+cap.toUpperCase()];
 g.style.cssText='position:absolute;left:3%;top:3%;width:94%;height:94%;pointer-events:none;z-index:0';sq.appendChild(g);
 g.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.55) rotate(18deg)'}],{duration:DUR,easing:'ease-in',fill:'forwards'}).onfinish=()=>g.remove()}
-function play(m){const w=S.t==='w',cap=S.b[m.t]||(m.e?(w?'p':'P'):0),id=gid;
-hist.push({S,lm});S=make(S,m);lm=m;sel=null;hint=null;L=legal(S);
+function play(m){const w=S.t==='w',cap=S.b[m.t]||(m.e?(w?'p':'P'):0),id=gid,pc0=S.b[m.f];
+hist.push({S,lm,n:ML.length});S=make(S,m);lm=m;sel=null;hint=null;L=legal(S);
 const done=finish(),chk=inChk(S),mine=two()||S.t===me;
+ML.push((m.ca?(m.t>m.f?'O-O':'O-O-O'):NM[pc0.toLowerCase()]+' '+sqn(m.f)+(cap?' × ':'–')+sqn(m.t))+(m.pr?'='+NM[m.pr]:'')+(chk?(done?' #':' +'):''));mhRender();
 render();slide(m.f,m.t);
 if(m.ca){const bs=w?56:0;m.t===bs+6?slide(bs+7,bs+5):slide(bs,bs+3)}
 if(cap)ghost(cap,m.e?m.t+(w?8:-8):m.t);
@@ -262,7 +271,7 @@ busy=true;setTimeout(()=>{if(id!==gid)return;busy=false;if(two()&&$('fl').checke
 function ai(){busy=true;const t0=Date.now(),id=gid;setTimeout(()=>{if(id!==gid)return;const l=+$('lv').value,ms=legal(S);let m;
 if(l===1){const cp=ms.filter(x=>S.b[x.t]),pool=cp.length&&Math.random()<.35?cp:ms;m=pool[Math.random()*pool.length|0]}
 else{const[d,n]=CFG[l];m=search(S,d,n,l===5?3000:2000)}
-setTimeout(()=>{if(id!==gid)return;busy=false;play(m||ms[0])},Math.max(0,650-(Date.now()-t0)))},40)}
+setTimeout(()=>{if(id!==gid)return;busy=false;play(m||ms[0])},Math.max(0,650*SPV-(Date.now()-t0)))},40)}
 function promo(m){busy=true;const pm=$('pm'),w=S.t==='w';
 pm.innerHTML='<div class="box">'+['q','r','b','n'].map(k=>'<button data-k="'+k+'"><img alt="'+NM[k]+'" src="'+IM[SETS[pt]][(w?'w':'b')+k.toUpperCase()]+'"></button>').join('')+'</div>';pm.hidden=false;
 pm.onclick=e=>{const b=e.target.closest('button');pm.hidden=true;busy=false;if(b)play({...m,pr:b.dataset.k});else{sel=null;render()}}}
@@ -272,12 +281,12 @@ if(m){if(m.q){promo(m);return}play(m);return}
 if(p&&isW(p)===(S.t==='w')){sel=s;hint=null;sfx('tick');const n=L.filter(x=>x.f===s).length;say(NM[p.toLowerCase()]+' '+sqn(s)+': '+RL[p.toLowerCase()]+(n?'':' (Quân này chưa thể di chuyển.)'));}
 else{sel=null}
 render()}
-function newGame(){gid++;$('go').hidden=true;S=init();hist=[];sel=null;lm=null;hint=null;over=false;busy=false;me=$('sd').value;
+function newGame(){gid++;$('go').hidden=true;S=init();hist=[];ML=[];mhRender();sel=null;lm=null;hint=null;over=false;busy=false;me=$('sd').value;
 const t=two();$('lv').disabled=t;$('sd').disabled=t;$('fl').disabled=!t;view=t?'w':me;L=legal(S);render();
 if(t)say('Chế độ 2 người: Trắng đi trước. Chuyền máy cho nhau sau mỗi nước.');
 else if(me==='b'){say('Máy đi trước...');ai()}else say('Đến lượt bạn (Trắng). Chọn một quân để xem các nước đi.')}
 function undo(){if(busy||!hist.length)return;let e=hist.pop();if(!two()&&hist.length&&e.S.t!==me)e=hist.pop();
-S=e.S;lm=e.lm;sel=null;hint=null;over=false;$('go').hidden=true;L=legal(S);if(two()&&$('fl').checked)view=S.t;render();say('Đã đi lại.')}
+S=e.S;lm=e.lm;ML.length=e.n||0;mhRender();sel=null;hint=null;over=false;$('go').hidden=true;L=legal(S);if(two()&&$('fl').checked)view=S.t;render();say('Đã đi lại.')}
 function giveHint(){if(busy||over||(!two()&&S.t!==me))return;busy=true;say('Đang tìm nước đi hay nhất...');
 setTimeout(()=>{const m=search(S,3,0,1800);busy=false;hint=m;sel=null;const p=S.b[m.f].toLowerCase(),c=S.b[m.t]||m.e;
 say('💡 Gợi ý: '+NM[p]+' '+sqn(m.f)+' → '+sqn(m.t)+(c?' (ăn quân)':'')+(m.q?' (phong Hậu)':'')+(m.ca?' (nhập thành)':''));render()},40)}
@@ -392,15 +401,19 @@ function xpieceSvg(p,style){const red=side(p)==='r',glyph=(red?redNames:names)[p
 function xplay(m){if(!m||xover)return;const captured=xb[m.t],moving=xb[m.f],from=xcoord(m.f),to=xcoord(m.t);xhist.push({b:xb.slice(),t:xt,last:xlast,moveList:xMoveList.slice(),keys:xkeys.slice(),nc:xnc});xMoveList.push((xt==='r'?'Đỏ':'Đen')+': '+xMoveNames[moving.toLowerCase()]+' '+from+'–'+to+(captured?' ×':'') );xb=xmake(xb,m.f,m.t);xnc=captured?0:xnc+1;xlast=m;xt=xt==='r'?'b':'r';xsel=-1;xhint=null;xlegal=[];xkeys.push(xposKey(xb,xt));const ms=xgen(xb,xt),check=xcheck(xb,xt),rc=xkeys.filter(k=>k===xkeys[xkeys.length-1]).length;if(!ms.length){xover=true;const winner=xt==='r'?'b':'r';xmsg((check?'Chiếu bí! ':'Hết nước đi. ')+(winner==='r'?'Đỏ':'Đen')+' thắng!');if($x('xMode').value==='1')xrecord(winner===xme?'w':'l');try{if($x('xSound').checked)sfx('win')}catch(e){}}
  else if(rc>=3||xnc>=120){xover=true;xmsg(rc>=3?'🤝 Hòa: thế cờ lặp lại 3 lần.':'🤝 Hòa: 60 nước (120 lượt) không có quân bị ăn.');if($x('xMode').value==='1')xrecord('d');try{if($x('xSound').checked)sfx('tick')}catch(e){}}
  else{xmsg((check?'⚠️ Chiếu Tướng! ':'')+(xt==='r'?'🔴 Đỏ':'⚫ Đen')+' đến lượt.'+(captured?' Ăn '+xMoveNames[captured.toLowerCase()]+'.':''));try{if($x('xSound').checked)sfx(captured?'cap':check?'check':'move')}catch(e){}}
- $x('xHistory').textContent=xMoveList.slice(-10).join('  ·  ');xrender();const target=xcells[m.t],source=xcells[m.f];if(target)target.classList.add(captured?'capture-flash':'move-flash');if(source)source.classList.add('move-flash');
+ xhRender();xrender();xslide(m,captured);
  if(xLessonActive){if(m.f===xLessonActive.f&&m.t===xLessonActive.t){$x('xLessonText').textContent='✅ Chính xác! Bạn đã áp dụng đúng luật. Hãy chọn bài tiếp theo để luyện thêm.';xLessonActive=null}else{$x('xLessonText').textContent='Nước đi hợp lệ, nhưng chưa đúng mục tiêu bài tập. Hãy thử lại với nút Ván mới hoặc chọn lại bài học.';}}
- if(!xover&&$x('xMode').value==='1'&&xt!==xme)xai();}
+ if(!xover&&$x('xMode').value==='1'&&xt!==xme)xai();else if(!xover){xbusy=true;const g0=xgid;setTimeout(()=>{if(g0===xgid)xbusy=false},XD()+60)}}
 const XBG=(()=>{const P=[],X=c=>c*100+50,Y=r=>r*100+50;for(let r=0;r<10;r++)P.push('M50 '+Y(r)+'H850');
 for(let c=0;c<9;c++)P.push(c===0||c===8?'M'+X(c)+' 50V950':'M'+X(c)+' 50V450M'+X(c)+' 550V950');
 P.push('M350 50L550 250M550 50L350 250M350 750L550 950M550 750L350 950');
 const M=[];for(const[r,c]of[[2,1],[2,7],[7,1],[7,7],[3,0],[3,2],[3,4],[3,6],[3,8],[6,0],[6,2],[6,4],[6,6],[6,8]]){const x=X(c),y=Y(r),a=9,l=24;for(const sx of[-1,1]){if((c===0&&sx<0)||(c===8&&sx>0))continue;for(const sy of[-1,1])M.push('M'+(x+sx*a)+' '+(y+sy*(a+l))+'V'+(y+sy*a)+'H'+(x+sx*(a+l)))}}
 return '<svg class="xbg" viewBox="0 0 900 1000" preserveAspectRatio="none" aria-hidden="true"><g style="fill:none;stroke:var(--xline)" stroke-linecap="square"><path d="'+P.join('')+'" stroke-width="4"/><path d="'+M.join('')+'" stroke-width="3"/><rect x="50" y="50" width="800" height="900" stroke-width="9"/></g><g style="fill:var(--xline)" font-family="KaiTi,STKaiti,\'Noto Serif CJK TC\',\'Noto Serif TC\',serif" font-size="46" text-anchor="middle" opacity=".85"><text x="250" y="518">楚 河</text><text x="650" y="518">漢 界</text></g></svg>'})();
 const xFlip=()=>$x('xMode').value==='1'&&xme==='b';
+function xhRender(){const e=$x('xHistory');e.innerHTML=histHtml(xMoveList.map(t=>t.replace(/^[^:]*:\s*/,'')),'🔴 Đỏ','⚫ Đen');e.scrollTop=e.scrollHeight}
+function xslide(m,captured){const t=xcells[m.t],sc=xcells[m.f];if(!t||!sc)return;const el=t.querySelector('.xpiece');if(!el)return;const a=sc.getBoundingClientRect(),b=t.getBoundingClientRect();t.style.zIndex=9;
+if(captured){const g=document.createElement('div');g.className='xpiece '+$x('xPieces').value;g.style.cssText='position:absolute;left:6%;top:6%;z-index:1';g.innerHTML=xpieceSvg(captured,$x('xPieces').value);t.appendChild(g);g.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.55) rotate(18deg)'}],{duration:XD(),easing:'ease-in',fill:'forwards'}).onfinish=()=>g.remove()}
+el.animate([{transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale(1.14)'},{transform:'translate(0,0) scale(1)'}],{duration:XD(),easing:'cubic-bezier(.45,0,.25,1)'}).onfinish=()=>{t.style.zIndex='';t.classList.add(captured?'capture-flash':'move-flash')}}
 function xrender(){const board=$x('xBoard');board.className='skin-'+$x('xSkin').value;const style=$x('xPieces').value,fl=xFlip(),guide=$x('xGuide').checked,grid=document.createElement('div');grid.className='xgrid';xcells=[];
 for(let k=0;k<90;k++){const i=fl?89-k:k,d=document.createElement('div');d.className='xcell';const p=xb[i];if(i===xsel)d.classList.add('selected');if(xlast&&(i===xlast.f||i===xlast.t))d.classList.add('last');if(guide&&xsel>=0&&xlegal.includes(i)){d.classList.add('target');if(p)d.classList.add('cap')}
 if(p){const e=document.createElement('div');e.className='xpiece '+style;e.innerHTML=xpieceSvg(p,style);d.appendChild(e)}d.addEventListener('click',()=>xclick(i));grid.appendChild(d);xcells[i]=d}
@@ -408,9 +421,9 @@ const ks=xb.indexOf(xt==='r'?'K':'k');if(ks>=0&&xcheck(xb,xt)){xcells[ks].classL
 board.innerHTML='<div class="xin">'+XBG+'</div>';board.firstChild.appendChild(grid);
 $x('xTurn').textContent=xt==='r'?'🔴 Đến lượt Đỏ':'⚫ Đến lượt Đen';$x('xSide').disabled=$x('xMode').value==='2';$x('xLevel').disabled=$x('xMode').value==='2'}
 function xclick(i){if(xbusy||xover||($x('xMode').value==='1'&&xt!==xme))return;const p=xb[i];if(xsel>=0&&xlegal.includes(i)){if(xLessonActive&&(xsel!==xLessonActive.f||i!==xLessonActive.t)){$x('xLessonText').textContent='Chưa đúng nước đi của bài tập. Hãy đọc lại hướng dẫn và thử lại.';return}xplay({f:xsel,t:i});return}if(own(p,xt)){xsel=i;xlegal=xgen(xb,xt).filter(m=>m.f===i).map(m=>m.t);xmsg((xt==='r'?'Đỏ':'Đen')+' chọn '+xMoveNames[p.toLowerCase()]+'. Chọn giao điểm được đánh dấu.')}else{xsel=-1;xlegal=[]}xrender()}
-function xai(){if(xbusy||xover)return;xbusy=true;xmsg('🤔 Máy đang suy nghĩ...');const id=xgid,lv=+$x('xLevel').value;setTimeout(()=>{if(id!==xgid)return;const depth=[0,1,2,3,5,8][lv],budget=[0,150,350,600,1300,2300][lv],noise=[0,220,90,15,0,0][lv];const t0=Date.now();let m=xsearch(xb,xt,depth,t0+budget,{noise,rep:xkeys.slice(0,-1)});const minWait=[0,900,1100,1300,1600,1900][lv]+Math.random()*500,wait=Math.max(0,minWait-(Date.now()-t0));setTimeout(()=>{if(id!==xgid)return;xbusy=false;if(m)xplay(m)},wait)},60)}
-function xnew(){xgid++;xb=xinit();xt='r';xkeys=[xposKey(xb,'r')];xnc=0;xsel=-1;xlegal=[];xhist=[];xMoveList=[];xlast=null;xhint=null;xover=false;xResultRecorded=false;xbusy=false;xLessonActive=null;xme=$x('xSide').value;$x('xHistory').textContent='';xrender();xmsg($x('xMode').value==='2'?'Chế độ 2 người: Đỏ đi trước.':'Bạn chơi '+(xme==='r'?'Đỏ':'Đen')+'. '+(xme==='r'?'Đến lượt bạn.':'Máy đi trước.'));if($x('xMode').value==='1'&&xme==='b')xai()}
-function xundo(){if(xbusy||!xhist.length)return;let h=xhist.pop();if($x('xMode').value==='1'&&h.t!==xme&&xhist.length)h=xhist.pop();xb=h.b;xt=h.t;xlast=h.last;xkeys=h.keys||[xposKey(h.b,h.t)];xnc=h.nc||0;xMoveList=h.moveList||[];xover=false;xResultRecorded=false;xsel=-1;xlegal=[];$x('xHistory').textContent=xMoveList.slice(-10).join('  ·  ');xrender();xmsg('Đã đi lại nước vừa rồi.');if($x('xMode').value==='1'&&xt!==xme)xai()}
+function xai(){if(xbusy||xover)return;xbusy=true;xmsg('🤔 Máy đang suy nghĩ...');const id=xgid,lv=+$x('xLevel').value;setTimeout(()=>{if(id!==xgid)return;const depth=[0,1,2,3,5,8][lv],budget=[0,150,350,600,1300,2300][lv],noise=[0,220,90,15,0,0][lv];const t0=Date.now();let m=xsearch(xb,xt,depth,t0+budget,{noise,rep:xkeys.slice(0,-1)});const minWait=([0,900,1100,1300,1600,1900][lv]+Math.random()*500)*SPV,wait=Math.max(0,minWait-(Date.now()-t0));setTimeout(()=>{if(id!==xgid)return;xbusy=false;if(m)xplay(m)},wait)},60)}
+function xnew(){xgid++;xb=xinit();xt='r';xkeys=[xposKey(xb,'r')];xnc=0;xsel=-1;xlegal=[];xhist=[];xMoveList=[];xlast=null;xhint=null;xover=false;xResultRecorded=false;xbusy=false;xLessonActive=null;xme=$x('xSide').value;xhRender();xrender();xmsg($x('xMode').value==='2'?'Chế độ 2 người: Đỏ đi trước.':'Bạn chơi '+(xme==='r'?'Đỏ':'Đen')+'. '+(xme==='r'?'Đến lượt bạn.':'Máy đi trước.'));if($x('xMode').value==='1'&&xme==='b')xai()}
+function xundo(){if(xbusy||!xhist.length)return;let h=xhist.pop();if($x('xMode').value==='1'&&h.t!==xme&&xhist.length)h=xhist.pop();xb=h.b;xt=h.t;xlast=h.last;xkeys=h.keys||[xposKey(h.b,h.t)];xnc=h.nc||0;xMoveList=h.moveList||[];xover=false;xResultRecorded=false;xsel=-1;xlegal=[];xhRender();xrender();xmsg('Đã đi lại nước vừa rồi.');if($x('xMode').value==='1'&&xt!==xme)xai()}
 function xhintMove(){if(xbusy||xover||($x('xMode').value==='1'&&xt!==xme))return;const m=xsearch(xb,xt,5,Date.now()+700,{rep:xkeys.slice(0,-1)});if(m){xhint=m;xsel=m.f;xlegal=[m.t];xrender();xmsg('💡 Gợi ý: '+xcoord(m.f)+' → '+xcoord(m.t)+'. Hãy chọn điểm đến được đánh dấu.')}}
 const XLESSONS={
  rook:{title:'Xe',text:'Xe đi ngang hoặc dọc bao nhiêu giao điểm cũng được, miễn là không có quân cản đường. Bài tập: đưa Xe từ A3 đến D3.',b:{4:'k',85:'K',63:'R',49:'P'},f:63,t:66},
