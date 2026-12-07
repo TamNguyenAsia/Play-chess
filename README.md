@@ -35,7 +35,7 @@ Không đổi tên các file icon hoặc đường dẫn trong `manifest.json` v
 
 ## Cập nhật phiên bản
 
-Service worker cache đã được tăng lên `tam-boardgames-v5` để trình duyệt tải bản mới thay vì giữ cache cũ.
+Service worker cache đã được tăng lên `tam-boardgames-v7` để trình duyệt tải bản mới thay vì giữ cache cũ.
 
 ## Ghi chú kiểm thử
 
